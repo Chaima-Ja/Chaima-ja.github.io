@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co-DynaDev · Chaima Jaziri</title>
+<meta name="description" content="Co-DynaDev: a dynamic multi-agent assistant for automated software development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <span>💾</span><a href="../index.html">chaimajaziri.com</a>
+      <span class="dot"></span>
+      <button id="theme" aria-label="Toggle dark mode">☀︎</button>
+    </div>
+    <p class="intro">I'm <a href="../index.html#about">Chaima</a>, an applied AI engineer building agentic systems that hold up in production. 🌱</p>
+    <nav>
+      <a href="../blog.html"><span>📝</span>Blog</a>
+      <a href="../index.html#experience"><span>🧭</span>Experience</a>
+      <a class="active" href="../index.html#projects"><span>🛠️</span>Projects</a>
+      <a href="../index.html#skills"><span>🔍</span>Skills</a>
+      <a href="../index.html#certs"><span>📜</span>Certifications</a>
+      <a href="../index.html#about"><span>💾</span>About me</a>
+    </nav>
+    <div class="socials">
+      <a href="mailto:Chaima.jaziri@mail.concordia.ca">Email</a>
+      <a href="https://github.com/Chaima-Ja" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/chaima-jaziri" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </aside>
+
+    <main id="top">
+    <article class="project">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <header class="project-head">
+        <span class="mono kicker">01 // Multi-agent software development</span>
+        <h1>Co-DynaDev</h1>
+        <span class="by">MASc thesis · Concordia University</span>
+      </header>
+      <p class="pitch">A team of specialised agents that <mark>plans, writes, tests and reviews code together</mark>, with a human approving every change before it lands. The research focus was memory: what each agent should remember, summarise or forget so it stays on task.</p>
+      <ul class="features">
+        <li><b>Planner → Coder → Tester → Reviewer</b> — a LangGraph workflow where each agent owns one job and hands off structured state.</li>
+        <li><b>Context memory</b> — short-term, summarised and dropped memory per agent; improved task completion by 31% and cut hallucinations by 27%.</li>
+        <li><b>Test-driven loop</b> — failing tests route back to the coder automatically; 98%+ of generated tests pass.</li>
+        <li><b>Human in the loop</b> — nothing merges without an explicit approval step.</li>
+        <li><b>Reproducible research</b> — prompting, memory and tooling strategies benchmarked in MLflow.</li>
+      </ul>
+
+      <h2>Try it</h2>
+      <p class="mono demo-note">Interactive walkthrough with sample data. Pick a scenario.</p>
+      <div class="scenarios" aria-label="Scenarios"></div>
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span class="mono">~/co-dynadev/session</span></div>
+        <div class="win-tabs"><button type="button" data-tab="agent-run" aria-selected="true">agent-run</button><button type="button" data-tab="memory" aria-selected="false">memory</button></div>
+        <div class="win-body">
+          <div class="pane"><h4>Agent timeline</h4><ol class="log" id="log" aria-live="polite"></ol><div id="hitl"></div></div>
+          <div class="pane" data-pane="agent-run"><h4>Test results</h4><table class="rows" id="tests"></table></div>
+          <div class="pane pane-r" data-pane="memory" hidden><h4>What each agent kept in context</h4><div id="mem"></div></div>
+        </div>
+      </div>
+      <div class="tags stack" style="justify-content:flex-start;max-width:none"><span>langgraph</span><span>fastapi</span><span>docker</span><span>mlflow</span><span>hitl</span></div>
+    </article>
+    <footer>
+      <a href="#top">↑ Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../site.js"></script>
+<script src="demo.js"></script>
+<script>
+const RUNS = [
+  { name: 'Add JWT auth', steps: [
+      ['planner', 'Split into 3 subtasks: issue tokens, auth middleware, tests.'],
+      ['coder', 'Wrote auth/jwt.py and a get_current_user dependency.'],
+      ['tester', 'Generated 6 tests: 5 pass, 1 fails (expired token returns 500).'],
+      ['coder', 'Fix: catch ExpiredSignatureError and return 401.'],
+      ['tester', 'Re-ran suite: 6/6 pass.'],
+      ['reviewer', 'No secrets in code; token TTL read from config. Ready for review.']],
+    tests: [['test_issue_token', 1], ['test_valid_token', 1], ['test_missing_header', 1], ['test_bad_signature', 1], ['test_expired_token', 1], ['test_refresh_flow', 1]],
+    mem: { kept: ['Task spec + acceptance criteria', 'api/deps.py interface', 'Failing test trace'], summarized: ['Earlier planning discussion → 3-line plan'], dropped: ['Unrelated files in /docs', 'Superseded first draft of jwt.py'] } },
+  { name: 'Fix pagination bug', steps: [
+      ['planner', 'Reproduce first, then fix. One subtask.'],
+      ['tester', 'Reproduced: page 2 repeats the last item of page 1.'],
+      ['coder', 'Off-by-one in offset: (page - 1) * size + 1 → (page - 1) * size.'],
+      ['tester', 'Added regression test; 4/4 pass.'],
+      ['reviewer', 'Minimal diff, regression covered. Ready for review.']],
+    tests: [['test_first_page', 1], ['test_second_page_no_overlap', 1], ['test_last_page_partial', 1], ['test_page_out_of_range', 1]],
+    mem: { kept: ['Bug report', 'list_items() source', 'Reproduction output'], summarized: ['Repo structure → 5-line map'], dropped: ['Full git history'] } },
+  { name: 'Refactor CSV parser', steps: [
+      ['planner', 'Keep behaviour identical; lock it with tests before refactoring.'],
+      ['tester', 'Wrote 5 characterisation tests against current parser: 5/5 pass.'],
+      ['coder', 'Replaced hand-rolled splitting with csv.DictReader.'],
+      ['tester', '4/5 pass: quoted commas now parse correctly, old test encoded the bug.'],
+      ['reviewer', 'Flagged behaviour change for human decision.']],
+    tests: [['test_basic_rows', 1], ['test_header_mapping', 1], ['test_empty_file', 1], ['test_trailing_newline', 1], ['test_quoted_comma', 0]],
+    mem: { kept: ['Parser module', 'Characterisation tests'], summarized: ['Call sites across 4 modules → list of 4 signatures'], dropped: ['Old benchmark logs'] } },
+];
+const $ = id => document.getElementById(id);
+scenarios(document.querySelector('.scenarios'), RUNS.map(r => r.name), async (i, stale) => {
+  const r = RUNS[i];
+  $('log').innerHTML = ''; $('hitl').innerHTML = '';
+  $('tests').innerHTML = r.tests.map(([n, ok]) => `<tr><td>${n}</td><td>${ok ? '<span class="pill-ok">PASS</span>' : '<span class="pill-bad">CHANGED</span>'}</td></tr>`).join('');
+  $('mem').innerHTML = [['kept', 'pill-ok', 'Kept'], ['summarized', 'pill-warn', 'Summarised'], ['dropped', 'pill-bad', 'Dropped']]
+    .map(([k, c, l]) => `<p style="margin:10px 0 6px"><span class="${c}">${l}</span></p><ul class="log">${r.mem[k].map(x => `<li>${x}</li>`).join('')}</ul>`).join('');
+  for (const [who, text] of r.steps) {
+    await wait(650); if (stale()) return;
+    $('log').insertAdjacentHTML('beforeend', `<li><span class="who">${who}</span>${text}</li>`);
+  }
+  await wait(500); if (stale()) return;
+  $('hitl').innerHTML = `<div class="verdict">Human review required before merge.</div>
+    <div class="hitl"><button type="button" data-v="Approved. Change merged.">Approve</button><button type="button" data-v="Sent back to the coder with your notes.">Request changes</button></div>`;
+  $('hitl').onclick = e => { const b = e.target.closest('button'); if (b) $('hitl').innerHTML = `<div class="verdict">${b.dataset.v}</div>`; };
+});
+</script>
+</body>
+</html>

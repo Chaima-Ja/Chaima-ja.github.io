@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026: the year it all went to production · Chaima Jaziri</title>
+<meta name="description" content="A look back at 2026: finishing a master's, shipping agents to production, and what I learned about evaluation, context and trust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // set theme before paint to avoid a flash
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <span>💾</span><a href="../index.html">chaimajaziri.com</a>
+      <span class="dot"></span>
+      <button id="theme" aria-label="Toggle dark mode">☀︎</button>
+    </div>
+    <p class="intro">I'm <a href="../index.html#about">Chaima</a>, an applied AI engineer building agentic systems that hold up in production. 🌱</p>
+    <nav>
+      <a class="active" href="../blog.html"><span>📝</span>Blog</a>
+      <a href="../index.html#experience"><span>🧭</span>Experience</a>
+      <a href="../index.html#projects"><span>🛠️</span>Projects</a>
+      <a href="../index.html#skills"><span>🔍</span>Skills</a>
+      <a href="../index.html#certs"><span>📜</span>Certifications</a>
+      <a href="../index.html#about"><span>💾</span>About me</a>
+    </nav>
+    <div class="socials">
+      <a href="mailto:Chaima.jaziri@mail.concordia.ca">Email</a>
+      <a href="https://github.com/Chaima-Ja" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/chaima-jaziri" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <article class="post">
+      <span class="mono">December 6, 2026 · #reflection</span>
+      <h1>2026: the year it all went to production</h1>
+      <p>A year ago I was a master's student with a thesis half-built, working as an AI engineer at Ericsson, a role that later moved with my team into Aduna, Ericsson's new venture. All the while, I was building Beyond Camino, a project very close to my heart: a platform for people walking the Camino, built around community and faith. Now I've graduated and I'm a Senior Applied AI Engineer, shipping agents to a Fortune 500 enterprise. This post is my attempt to look back honestly: what I built, what broke and what I'd tell myself in January.</p>
+
+      <h2>The year in one list</h2>
+      <ul>
+        <li><b>Finished my MASc in Software Engineering at Concordia</b> and graduated with Outstanding distinction (4.23/4.3). My thesis, <a href="../index.html#projects">Co-DynaDev</a>, is a multi-agent assistant for automated software development.</li>
+        <li><b>Submitted my first paper to an A-ranked journal</b>, written just before my thesis. It's currently under review.</li>
+        <li><b>Wrapped up a year at Aduna / Ericsson</b>, building multi-agent workflows with LangGraph and LangSmith. Our production PoC cut task turnaround by 40% and manual intervention by 30%.</li>
+        <li><b>Shipped a RAG product at Beyond Camino</b> and cut its response latency by 35%.</li>
+        <li><b>Joined Ampliwork</b> as a Senior Applied AI Engineer, building document cataloging and mapping agents for an enterprise client and taking mapping accuracy from about 79% to 94%.</li>
+      </ul>
+      <p>Most of these overlapped. It was a lot, and I won't pretend it was always graceful. But doing research, enterprise work and a startup at the same time taught me things I don't think any one of them would have taught me alone.</p>
+
+      <h2>What I lived this year</h2>
+      <p>I'll be honest: there were weeks this year when it felt like too much. I was writing a journal paper and then a thesis, working as an AI engineer at Ericsson, building a product at a startup and, by the end, starting a senior role. Deadlines landed on top of each other. Some nights I closed my laptop not sure how everything would get done.</p>
+      <p>The journal paper was one of the hardest things I've written. I'd written for conferences before, but an A-ranked journal is a different level: deeper experiments, tighter arguments and a much higher bar for every claim. I rewrote sections more times than I can count. Right after submitting it, I had to turn around and write my thesis.</p>
+      <p>It came with a cost. Six or seven hours of sleep became a luxury I didn't always get. I missed dinners, birthdays and weekends with friends, and I won't pretend that didn't hurt. But I never stopped trying to find balance: protecting a little time for the people I love, stepping away when I needed to breathe, and reminding myself that I'm a person first and an engineer second. I didn't always get it right, but I always tried my best.</p>
+      <p>What got me through wasn't working harder. It was learning to choose. Every week I asked myself what truly mattered and let the rest wait, without guilt. I also learned to stop waiting for perfect clarity. Real problems rarely come with a clean spec, so I learned to ask better questions, put something concrete on the table early and improve it with the people who'd actually use it.</p>
+      <p>Looking back, I'm proud. Proud that I submitted a paper to an A-ranked journal and finished my master's with Outstanding distinction while working full time. Proud that the systems I built are running in production and helping real teams. And proud of the person who kept showing up on the hard days.</p>
+      <p>That's what I'm carrying forward: the discipline to choose what matters, the confidence to move through uncertainty, and the reminder that I can do hard things.</p>
+
+      <h2>What I learned building</h2>
+      <p>And on the technical side, here's what this year taught me.</p>
+
+      <p><b>An agent without evaluation is a demo.</b> The jump from 79% to 94% mapping accuracy didn't come from one clever prompt. It came from a loop: collect real failures, label why they failed, turn each one into a regression case, then change one thing at a time and measure. Grouping failures by type changed how I work. "The agent is wrong 20% of the time" isn't actionable. "Half the errors are the model picking the wrong tool when two fields look alike" is something I can fix, and then prove I fixed.</p>
+
+      <p><b>Before blaming the model, check the context.</b> My thesis showed it clearly: the best results came from giving each agent the right context at the right time (what to remember, what to summarize and what to forget), not from a bigger model. That's how Co-DynaDev improved task completion by 31%, cut hallucinations by 27% and kept more than 98% of generated tests passing. Now, when an agent misbehaves, my first question is "what did it actually see?"</p>
+
+      <p><b>Agents are distributed systems.</b> Once an agent leaves the notebook, most of the work isn't AI. It's authentication (OAuth and on-behalf-of flows, so the agent acts with the user's permissions, not its own), tool contracts with structured outputs, retries and timeouts, containerized deployment on Azure, and observability good enough to answer "why did it do that?" a week later. MCP and A2A helped by giving tools and agents a shared contract, and they made security impossible to ignore.</p>
+
+      <p><b>Trust has to be engineered.</b> I kept asking: if an assistant can call any tool, who checks what it sends and receives? That question became <a href="../index.html#projects">Guardian</a>, an MCP security gateway that layers fine-tuned LLM checks, rule-based validation, data-loss prevention and attribute-based access control between the assistant and its tools. Guardrails belong in the architecture from day one, not bolted on after the first incident.</p>
+
+      <p><b>Speed is a feature.</b> At Beyond Camino I learned that a correct answer that arrives too slowly still feels broken. Caching, asynchronous processing and streaming cut latency by 35%, and users noticed that more than almost any model change.</p>
+
+      <p><b>Teaching made me better.</b> At Ericsson I ran workshops and wrote playbooks on agentic AI, evaluation and responsible AI. Explaining why an architecture works forces you to actually know. Some of my best design decisions came from the questions people asked in those sessions.</p>
+
+      <h2>And to my future self</h2>
+      <p><b>As a person,</b> I want 2027 to feel lighter. I want to sleep the full seven hours, say yes to the dinners and weekends I missed, and be more present with the people who stood by me this year. I want to travel: see new places, meet people outside my bubble and come back with fresh eyes. And I want to keep growing on purpose, not only as an engineer but as someone who knows when to push and when to rest.</p>
+      <p><b>As an engineer,</b> I'll keep building the evaluation set before the agent, treating context as a design surface and designing for security and human review from the start. Next up: the AWS Generative AI Developer Professional certification, seeing my journal paper through review, and deeper posts here on agent evaluation and MCP security.</p>
+      <p>Most of all, I want to keep choosing what matters, in work and in life, and keep writing about it.</p>
+      <p>Thank you to my professors at Concordia, my teammates at Ericsson, Beyond Camino and Ampliwork, and everyone who answered my questions this year. 2026 changed everything. I'm excited to see what we build next.</p>
+      <p><a href="../blog.html">← All posts</a></p>
+    </article>
+    <footer>
+      <a href="#top">↑ Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>

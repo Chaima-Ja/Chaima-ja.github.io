@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud Detection · Chaima Jaziri</title>
+<meta name="description" content="Real-time fraud detection with XGBoost and Random Forest, shipped through CI/CD to Azure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <span>💾</span><a href="../index.html">chaimajaziri.com</a>
+      <span class="dot"></span>
+      <button id="theme" aria-label="Toggle dark mode">☀︎</button>
+    </div>
+    <p class="intro">I'm <a href="../index.html#about">Chaima</a>, an applied AI engineer building agentic systems that hold up in production. 🌱</p>
+    <nav>
+      <a href="../blog.html"><span>📝</span>Blog</a>
+      <a href="../index.html#experience"><span>🧭</span>Experience</a>
+      <a class="active" href="../index.html#projects"><span>🛠️</span>Projects</a>
+      <a href="../index.html#skills"><span>🔍</span>Skills</a>
+      <a href="../index.html#certs"><span>📜</span>Certifications</a>
+      <a href="../index.html#about"><span>💾</span>About me</a>
+    </nav>
+    <div class="socials">
+      <a href="mailto:Chaima.jaziri@mail.concordia.ca">Email</a>
+      <a href="https://github.com/Chaima-Ja" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/chaima-jaziri" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </aside>
+
+    <main id="top">
+    <article class="project">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <header class="project-head">
+        <span class="mono kicker">04 // Production MLOps</span>
+        <h1>Fraud Detection</h1>
+        <span class="by">Side project</span>
+      </header>
+      <p class="pitch">Two models score every transaction in real time, and <mark>a full CI/CD pipeline takes them from commit to a monitored API on Azure</mark>. The interesting part isn't the model. It's everything that keeps it trustworthy after deployment.</p>
+      <ul class="features">
+        <li><b>Ensemble</b> — XGBoost and Random Forest scores combined into one risk score.</li>
+        <li><b>Real-time API</b> — a FastAPI service scores a transaction per request.</li>
+        <li><b>CI/CD</b> — GitHub Actions tests, builds a Docker image and deploys to Azure on every merge.</li>
+        <li><b>Monitoring</b> — latency, score distribution and data drift tracked after release.</li>
+      </ul>
+
+      <h2>Try it</h2>
+      <p class="mono demo-note">Interactive walkthrough with sample data. Pick a scenario.</p>
+      <div class="scenarios" aria-label="Scenarios"></div>
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span class="mono">~/fraud-api/score</span></div>
+        <div class="win-tabs"><button type="button" data-tab="scoring" aria-selected="true">scoring</button><button type="button" data-tab="pipeline" aria-selected="false">pipeline</button></div>
+        <div class="win-body">
+          <div class="pane"><h4>Transaction</h4><table class="rows" id="tx"></table></div>
+          <div class="pane" data-pane="scoring" aria-live="polite"><h4>Model scores</h4><div id="scores"></div></div>
+          <div class="pane pane-r" data-pane="pipeline" hidden><h4>Commit → production</h4><ol class="log" id="pipe"></ol></div>
+        </div>
+      </div>
+      <div class="tags stack" style="justify-content:flex-start;max-width:none"><span>xgboost</span><span>random-forest</span><span>fastapi</span><span>docker</span><span>github-actions</span><span>azure</span></div>
+    </article>
+    <footer>
+      <a href="#top">↑ Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../site.js"></script>
+<script src="demo.js"></script>
+<script>
+const TX = [
+  { name: 'Coffee purchase', f: { Amount: '$4.75', Merchant: 'Café · local', Time: '08:12', Country: 'Home country', 'Card present': 'Yes', 'Txns last hour': '1' },
+    xgb: 0.03, rf: 0.05, signals: ['Typical amount for this card', 'Known merchant category'] },
+  { name: 'Late-night overseas', f: { Amount: '$1,840.00', Merchant: 'Electronics · online', Time: '03:47', Country: 'Abroad (first time)', 'Card present': 'No', 'Txns last hour': '2' },
+    xgb: 0.61, rf: 0.54, signals: ['Amount 40× the card average', 'First transaction from this country', 'Unusual hour'] },
+  { name: 'Card-testing burst', f: { Amount: '$1.00', Merchant: 'Digital goods', Time: '14:03', Country: 'Abroad', 'Card present': 'No', 'Txns last hour': '27' },
+    xgb: 0.94, rf: 0.91, signals: ['27 micro-payments in an hour', 'Card not present', 'Pattern matches card testing'] },
+];
+const STEPS = ['Push to main', 'GitHub Actions: unit + model tests', 'Validation metrics gate', 'Docker image built', 'Deployed to Azure', 'API health check', 'Monitoring: latency, drift, score distribution'];
+const $ = id => document.getElementById(id);
+const decide = s => s < 0.3 ? ['pill-ok', 'APPROVE'] : s < 0.8 ? ['pill-warn', 'REVIEW'] : ['pill-bad', 'DECLINE'];
+let piped = false;
+document.querySelector('[data-tab="pipeline"]').addEventListener('click', async () => {
+  if (piped) return; piped = true;
+  for (const s of STEPS) { await wait(450); $('pipe').insertAdjacentHTML('beforeend', `<li><span class="pill-ok">DONE</span> ${s}</li>`); }
+});
+scenarios(document.querySelector('.scenarios'), TX.map(t => t.name), async (i, stale) => {
+  const t = TX[i], ens = +((t.xgb + t.rf) / 2).toFixed(2), [c, d] = decide(ens);
+  $('tx').innerHTML = Object.entries(t.f).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  $('scores').innerHTML = [['XGBoost', t.xgb], ['Random Forest', t.rf], ['Ensemble', ens]]
+    .map(([n, v]) => `<p class="mono">${n} <b style="float:right">${v.toFixed(2)}</b></p><div class="bar"><b data-w="${v * 100}"></b></div>`).join('');
+  await wait(60); if (stale()) return;
+  document.querySelectorAll('#scores .bar b').forEach(b => b.style.width = b.dataset.w + '%');
+  await wait(700); if (stale()) return;
+  $('scores').insertAdjacentHTML('beforeend', `<div class="verdict"><span class="${c}">${d}</span> risk ${ens}</div>
+    <p style="margin-top:12px" class="mono">Top signals</p><ul class="log">${t.signals.map(s => `<li>· ${s}</li>`).join('')}</ul>`);
+});
+</script>
+</body>
+</html>

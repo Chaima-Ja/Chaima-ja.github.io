@@ -1,6 +1,6 @@
-// To publish a post: copy blog/hello-world.html, write it, then add an entry here (newest first is not required).
+// To publish a post: copy a post in blog/, write it, then add an entry here (newest first is not required).
 const POSTS = [
-  { title: 'Hello, world: why I started writing', date: '2026-11-02', icon: '📝', tags: ['meta'], url: 'blog/hello-world.html' },
+  { title: '2026: the year it all went to production', date: '2026-12-06', icon: '🎆', tags: ['reflection'], url: 'blog/year-in-review-2026.html' },
 ];
 
 // theme toggle

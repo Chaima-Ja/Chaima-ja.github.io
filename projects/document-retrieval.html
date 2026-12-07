@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Retrieval · Chaima Jaziri</title>
+<meta name="description" content="Dense document retrieval: return the relevant section, not a keyword match.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <span>💾</span><a href="../index.html">chaimajaziri.com</a>
+      <span class="dot"></span>
+      <button id="theme" aria-label="Toggle dark mode">☀︎</button>
+    </div>
+    <p class="intro">I'm <a href="../index.html#about">Chaima</a>, an applied AI engineer building agentic systems that hold up in production. 🌱</p>
+    <nav>
+      <a href="../blog.html"><span>📝</span>Blog</a>
+      <a href="../index.html#experience"><span>🧭</span>Experience</a>
+      <a class="active" href="../index.html#projects"><span>🛠️</span>Projects</a>
+      <a href="../index.html#skills"><span>🔍</span>Skills</a>
+      <a href="../index.html#certs"><span>📜</span>Certifications</a>
+      <a href="../index.html#about"><span>💾</span>About me</a>
+    </nav>
+    <div class="socials">
+      <a href="mailto:Chaima.jaziri@mail.concordia.ca">Email</a>
+      <a href="https://github.com/Chaima-Ja" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/chaima-jaziri" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </aside>
+
+    <main id="top">
+    <article class="project">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <header class="project-head">
+        <span class="mono kicker">03 // Semantic search with RAG</span>
+        <h1>Document Retrieval</h1>
+        <span class="by">Side project</span>
+      </header>
+      <p class="pitch">Ask a question in plain language and get back <mark>the exact section that answers it</mark>, even when it shares no keywords with your question. Dense embeddings capture meaning; the LLM answers only from what was retrieved and cites it.</p>
+      <ul class="features">
+        <li><b>Dense retrieval</b> — sections are embedded with a pre-trained model and matched by meaning, not word overlap.</li>
+        <li><b>Cited answers</b> — every answer points to the section it came from.</li>
+        <li><b>Grounded</b> — the model answers only from retrieved text, so it can say "not in the document".</li>
+        <li><b>Measured</b> — 90% retrieval accuracy on the evaluation set.</li>
+      </ul>
+
+      <h2>Try it</h2>
+      <p class="mono demo-note">Interactive walkthrough with sample data. Pick a scenario.</p>
+      <div class="scenarios" aria-label="Scenarios"></div>
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span class="mono">~/doc-retrieval/travel-policy.pdf</span></div>
+        <div class="win-tabs"><button type="button" data-tab="chat" aria-selected="true">chat</button><button type="button" data-tab="dense-vs-keyword" aria-selected="false">dense-vs-keyword</button></div>
+        <div class="win-body">
+          <div class="pane"><h4>Source document · sample travel policy</h4><div id="doc"></div></div>
+          <div class="pane" data-pane="chat" aria-live="polite"><h4>Ask the document</h4><div id="chat"></div></div>
+          <div class="pane pane-r" data-pane="dense-vs-keyword" hidden><h4>Why dense retrieval</h4><table class="rows" id="cmp"></table></div>
+        </div>
+      </div>
+      <div class="tags stack" style="justify-content:flex-start;max-width:none"><span>embeddings</span><span>vector-search</span><span>rag</span><span>llm</span><span>python</span></div>
+    </article>
+    <footer>
+      <a href="#top">↑ Back to top</a>
+    </footer>
+  </main>
+</div>
+<script src="../site.js"></script>
+<script src="demo.js"></script>
+<script>
+const DOC = [
+  ['1', 'Booking flights', 'Book economy for trips under 6 hours. Premium economy or business is allowed for flights over 6 hours with manager sign-off.'],
+  ['2', 'Hotels', 'Nightly rate caps vary by city tier. Use the corporate booking tool where possible.'],
+  ['3', 'Meals', 'A daily allowance covers meals; alcohol is not reimbursed.'],
+  ['4', 'Expense claims', 'Submit receipts within 30 days of returning. Late claims need director approval.'],
+  ['5', 'Health abroad', 'Medical emergencies outside the country are covered by the company insurance plan. Call the assistance line first.'],
+];
+const QS = [
+  { name: 'Reimbursement cutoff?', q: 'When is the cutoff for getting reimbursed after a trip?', hit: '4', score: 0.86, a: 'You have 30 days after you return. After that, a director has to approve the claim.', kw: ['1', 'matched "trip" in §1; the answer uses different words'] },
+  { name: 'Business class?', q: 'Can I fly business class to Tokyo?', hit: '1', score: 0.82, a: 'Yes, if the flight is over 6 hours and your manager signs off. Otherwise book economy.', kw: ['1', 'matched "business"'] },
+  { name: 'Sick abroad?', q: 'What happens if I get sick while travelling overseas?', hit: '5', score: 0.79, a: 'Medical emergencies abroad are covered by the company insurance plan. Call the assistance line first.', kw: ['1', 'no shared words, fell back to the first section'] },
+];
+const $ = id => document.getElementById(id);
+$('doc').innerHTML = DOC.map(([id, t, b]) => `<div class="doc-sec" id="s${id}"><h5>§${id} ${t}</h5><p>${b}</p></div>`).join('');
+scenarios(document.querySelector('.scenarios'), QS.map(q => q.name), async (i, stale) => {
+  const q = QS[i];
+  document.querySelectorAll('.doc-sec').forEach(s => s.classList.remove('hit'));
+  $('chat').innerHTML = `<div class="bubble q">${q.q}</div>`;
+  const kwSec = DOC.find(d => d[0] === q.kw[0]);
+  $('cmp').innerHTML = `<tr><td>Question</td><td>${q.q}</td></tr>
+    <tr><td>Keyword search</td><td>§${kwSec[0]} ${kwSec[1]} <span class="${q.kw[0] === q.hit ? 'pill-ok' : 'pill-bad'}">${q.kw[0] === q.hit ? 'RIGHT' : 'WRONG'}</span><br><span class="mono">${q.kw[1]}</span></td></tr>
+    <tr><td>Dense retrieval</td><td>§${q.hit} ${DOC.find(d => d[0] === q.hit)[1]} <span class="pill-ok">RIGHT</span><br><span class="mono">cosine similarity ${q.score}</span></td></tr>`;
+  await wait(500); if (stale()) return;
+  $('chat').insertAdjacentHTML('beforeend', `<p class="mono">retrieving… top match §${q.hit} (similarity ${q.score})</p>`);
+  $('s' + q.hit).classList.add('hit');
+  await wait(700); if (stale()) return;
+  $('chat').insertAdjacentHTML('beforeend', `<div class="bubble a">${q.a} <span class="cite">[§${q.hit}]</span></div>`);
+});
+</script>
+</body>
+</html>
