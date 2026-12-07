@@ -55,7 +55,7 @@ h2 { font-size: 2rem; display: flex; align-items: center; gap: 14px; margin-bott
         border-radius: 6px; background: var(--card); color: var(--ink); text-decoration: none; }
 
 /* hero */
-.hero { display: grid; grid-template-columns: 1fr 260px; gap: 48px; align-items: center; }
+.hero { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; }
 .hero h1 { font-size: clamp(2.6rem, 6vw, 3.4rem); }
 .hero .sub { font-size: 1.2rem; color: var(--muted); margin: 8px 0 28px; }
 .hero h3 { font-size: 1.2rem; margin-bottom: 14px; }
@@ -64,9 +64,8 @@ h2 { font-size: 2rem; display: flex; align-items: center; gap: 14px; margin-bott
 .timeline .mono { padding-top: 3px; }
 .also { margin-top: 24px; color: var(--muted); }
 .portrait { text-align: center; }
-.portrait img { width: 220px; height: 220px; object-fit: cover; object-position: center 20%; border-radius: 50%; margin: 0 auto; border: 6px solid var(--accent); }
-.portrait p { margin-top: 12px; font-size: .85rem; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
-@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .portrait { order: -1; text-align: left; } .portrait img { width: 140px; height: 140px; } .portrait p { display: none; } }
+.portrait img { width: 280px; height: 280px; object-fit: cover; object-position: center 20%; border-radius: 50%; margin: 0 auto; border: 6px solid var(--accent); }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .portrait { order: -1; text-align: left; } .portrait img { width: 180px; height: 180px; } }
 
 /* experience list */
 .posts { list-style: none; display: grid; gap: 18px; }
