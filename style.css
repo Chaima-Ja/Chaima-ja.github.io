@@ -70,7 +70,7 @@ h2 { font-size: 2rem; display: flex; align-items: center; gap: 14px; margin-bott
 
 /* experience list */
 .posts { list-style: none; display: grid; gap: 18px; }
-.posts li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: start; }
+.posts > li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: start; }
 .posts .icon { font-size: 1.2rem; }
 .posts h3 { font-family: Inter, sans-serif; font-size: 1.05rem; font-weight: 600; }
 .posts details summary { cursor: pointer; list-style: none; }
@@ -80,7 +80,7 @@ h2 { font-size: 2rem; display: flex; align-items: center; gap: 14px; margin-bott
 .tags span { font-family: "JetBrains Mono", monospace; font-size: .74rem; font-weight: 500; padding: 1px 7px;
              border: 1px solid var(--line); border-radius: 5px; background: var(--tag-bg); }
 .tags span::before { content: "#"; color: var(--accent); }
-@media (max-width: 640px) { .posts li { grid-template-columns: 28px 1fr; } .tags { grid-column: 2; justify-content: flex-start; } }
+@media (max-width: 640px) { .posts > li { grid-template-columns: 28px 1fr; } .tags { grid-column: 2; justify-content: flex-start; } }
 
 /* cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
